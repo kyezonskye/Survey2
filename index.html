@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Invitation 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #ffd6e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background-color: #ffeaf3;
+      padding: 40px 60px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2.4em;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #ff9ecb;
+      border: none;
+      color: #b3005e;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.2em;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      color: #ff5fa2;
+      opacity: 0.8;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); }
+    }
+
+    .pop-heart {
+      position: absolute;
+      font-size: 24px;
+      animation: pop 1.5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts -->
+  <div class="heart" style="top:10%; left:15%;">💖</div>
+  <div class="heart" style="top:20%; left:80%;">💗</div>
+  <div class="heart" style="top:70%; left:10%;">💘</div>
+  <div class="heart" style="top:75%; left:85%;">💞</div>
+  <div class="heart" style="top:40%; left:5%;">💓</div>
+  <div class="heart" style="top:50%; left:90%;">💖</div>
+
+  <div class="card">
+    <h1>Baby, Will You Be My Valentine? 💕</h1>
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    let noTexts = ["No ", "Are you suuuure? ", "Really? ", "Last chance… "];
+    let index = 0;
+    let scale = 1;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      index = (index + 1) % noTexts.length;
+      noBtn.textContent = noTexts[index];
+
+      scale -= 0.1;
+      noBtn.style.transform = `scale(${scale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("pop-heart");
+        heart.textContent = "💖";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1500);
+      }
+
+      alert("YIPPEEEEEE!!! 💞 I LOVE YOU BABA 💕");
+    });
+  </script>
+
+</body>
+</html>
